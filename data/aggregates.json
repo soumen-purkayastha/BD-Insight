@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "release_status": "candidate_not_published",
+  "metrics": {
+    "source_record_count": {
+      "metric_id": "source_record_count",
+      "display_label": "Logical source records (across tables)",
+      "numerator": 1686654,
+      "denominator": null,
+      "value": 1686654,
+      "unit": "records",
+      "calculation": "Sum of source rows",
+      "source": "all staging tables",
+      "scope": "local descriptive snapshot",
+      "limitation": "Logical source records from different tables; not a count of distinct entities."
+    },
+    "source_column_count": {
+      "metric_id": "source_column_count",
+      "display_label": "Original source columns",
+      "numerator": 53,
+      "denominator": null,
+      "value": 53,
+      "unit": "columns",
+      "calculation": "Sum of original field counts",
+      "source": "all staging tables",
+      "scope": "local descriptive snapshot",
+      "limitation": "Excludes technical ordinals."
+    },
+    "source_blank_cell_count": {
+      "metric_id": "source_blank_cell_count",
+      "display_label": "Blank source cells",
+      "numerator": 4260469,
+      "denominator": null,
+      "value": 4260469,
+      "unit": "cells",
+      "calculation": "Count empty or whitespace-only strings",
+      "source": "all staging tables",
+      "scope": "local descriptive snapshot",
+      "limitation": "Blank is not zero or inferred missing-value sentinel."
+    },
+    "recorded_shop_codes": {
+      "metric_id": "recorded_shop_codes",
+      "display_label": "Distinct recorded shop codes",
+      "numerator": 832881,
+      "denominator": null,
+      "value": 832881,
+      "unit": "identifiers",
+      "calculation": "Count distinct exact nonblank shop codes",
+      "source": "stg_shop",
+      "scope": "local descriptive snapshot",
+      "limitation": "Exact identifier strings in this file snapshot; not confirmed unique real-world entities."
+    },
+    "catalogue_sku_count": {
+      "metric_id": "catalogue_sku_count",
+      "display_label": "Distinct catalogue SKU identifiers",
+      "numerator": 42,
+      "denominator": null,
+      "value": 42,
+      "unit": "identifiers",
+      "calculation": "Count distinct exact nonblank SKU strings",
+      "source": "stg_product",
+      "scope": "local descriptive snapshot",
+      "limitation": "Exact identifier strings in this file snapshot; not confirmed unique real-world entities."
+    },
+    "catalogue_product_count": {
+      "metric_id": "catalogue_product_count",
+      "display_label": "Distinct catalogue product identifiers",
+      "numerator": 24,
+      "denominator": null,
+      "value": 24,
+      "unit": "identifiers",
+      "calculation": "Count distinct exact nonblank product strings",
+      "source": "stg_product",
+      "scope": "local descriptive snapshot",
+      "limitation": "Exact identifier strings in this file snapshot; not confirmed unique real-world entities."
+    },
+    "catalogue_brand_count": {
+      "metric_id": "catalogue_brand_count",
+      "display_label": "Distinct catalogue brand labels",
+      "numerator": 5,
+      "denominator": null,
+      "value": 5,
+      "unit": "labels",
+      "calculation": "Count distinct exact nonblank brand strings",
+      "source": "stg_product",
+      "scope": "local descriptive snapshot",
+      "limitation": "Source labels; no catalogue-to-target mapping."
+    },
+    "catalogue_type_count": {
+      "metric_id": "catalogue_type_count",
+      "display_label": "Distinct catalogue type labels",
+      "numerator": 9,
+      "denominator": null,
+      "value": 9,
+      "unit": "labels",
+      "calculation": "Count distinct exact nonblank type strings",
+      "source": "stg_product",
+      "scope": "local descriptive snapshot",
+      "limitation": "Source labels; classification unverified."
+    },
+    "shop_match_rate": {
+      "metric_id": "shop_match_rate",
+      "display_label": "Recorded shop codes matched",
+      "numerator": 832881,
+      "denominator": 832881,
+      "value": 100.0,
+      "unit": "percent",
+      "calculation": "Exact nonblank one-to-one matches / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Exact identifier strings in this file snapshot; not confirmed unique real-world entities."
+    },
+    "target_match_rate": {
+      "metric_id": "target_match_rate",
+      "display_label": "Target records linked by exact nonblank key",
+      "numerator": 832881,
+      "denominator": 853731,
+      "value": 97.55777873826767,
+      "unit": "percent",
+      "calculation": "Matched target rows / all target records",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Exact identifier strings in this file snapshot; not confirmed unique real-world entities."
+    },
+    "target_data_complete_rate": {
+      "metric_id": "target_data_complete_rate",
+      "display_label": "Recorded shop codes with all 18 matched target fields finite",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with all 18 fields finite / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "matched_target_all_blank_count": {
+      "metric_id": "matched_target_all_blank_count",
+      "display_label": "Matched target records with all 18 fields blank",
+      "numerator": 118656,
+      "denominator": null,
+      "value": 118656,
+      "unit": "records",
+      "calculation": "Count matched rows with all target fields blank",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "coordinate_pair_complete_rate": {
+      "metric_id": "coordinate_pair_complete_rate",
+      "display_label": "Finite, globally in-range coordinate pairs",
+      "numerator": 719817,
+      "denominator": 832881,
+      "value": 86.42495146365447,
+      "unit": "percent",
+      "calculation": "Finite latitude and longitude within global ranges / all shop records",
+      "source": "stg_shop",
+      "scope": "local descriptive snapshot",
+      "limitation": "Global coordinate range only; CRS, country membership and positional accuracy unverified."
+    },
+    "target_field_complete_prod_1": {
+      "metric_id": "target_field_complete_prod_1",
+      "display_label": "Finite matched field: prod_1",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with finite field / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "target_field_complete_prod_2": {
+      "metric_id": "target_field_complete_prod_2",
+      "display_label": "Finite matched field: prod_2",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with finite field / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "target_field_complete_prod_3": {
+      "metric_id": "target_field_complete_prod_3",
+      "display_label": "Finite matched field: prod_3",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with finite field / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "target_field_complete_prod_4": {
+      "metric_id": "target_field_complete_prod_4",
+      "display_label": "Finite matched field: prod_4",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with finite field / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "target_field_complete_prod_5": {
+      "metric_id": "target_field_complete_prod_5",
+      "display_label": "Finite matched field: prod_5",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with finite field / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "target_field_complete_prod_6": {
+      "metric_id": "target_field_complete_prod_6",
+      "display_label": "Finite matched field: prod_6",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with finite field / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "target_field_complete_prod_7": {
+      "metric_id": "target_field_complete_prod_7",
+      "display_label": "Finite matched field: prod_7",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with finite field / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "target_field_complete_prod_8": {
+      "metric_id": "target_field_complete_prod_8",
+      "display_label": "Finite matched field: prod_8",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with finite field / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "target_field_complete_prod_9": {
+      "metric_id": "target_field_complete_prod_9",
+      "display_label": "Finite matched field: prod_9",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with finite field / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "target_field_complete_prod_10": {
+      "metric_id": "target_field_complete_prod_10",
+      "display_label": "Finite matched field: prod_10",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with finite field / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "target_field_complete_prod_11": {
+      "metric_id": "target_field_complete_prod_11",
+      "display_label": "Finite matched field: prod_11",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with finite field / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "target_field_complete_prod_12": {
+      "metric_id": "target_field_complete_prod_12",
+      "display_label": "Finite matched field: prod_12",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with finite field / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "target_field_complete_prod_13": {
+      "metric_id": "target_field_complete_prod_13",
+      "display_label": "Finite matched field: prod_13",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with finite field / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "target_field_complete_prod_14": {
+      "metric_id": "target_field_complete_prod_14",
+      "display_label": "Finite matched field: prod_14",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with finite field / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "target_field_complete_prod_15": {
+      "metric_id": "target_field_complete_prod_15",
+      "display_label": "Finite matched field: prod_15",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with finite field / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "target_field_complete_prod_16": {
+      "metric_id": "target_field_complete_prod_16",
+      "display_label": "Finite matched field: prod_16",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with finite field / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "target_field_complete_prod_17": {
+      "metric_id": "target_field_complete_prod_17",
+      "display_label": "Finite matched field: prod_17",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with finite field / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    },
+    "target_field_complete_Total": {
+      "metric_id": "target_field_complete_Total",
+      "display_label": "Finite matched field: Total",
+      "numerator": 714225,
+      "denominator": 832881,
+      "value": 85.75354702532535,
+      "unit": "percent",
+      "calculation": "Matched rows with finite field / distinct nonblank shop codes",
+      "source": "stg_shop + stg_target",
+      "scope": "local descriptive snapshot",
+      "limitation": "Finite numeric presence only; not assigned demand, sales, target achievement or verified units."
+    }
+  },
+  "inventory": {
+    "stg_product": {
+      "rows": 42,
+      "blank_cells": 53
+    },
+    "stg_target": {
+      "rows": 853731,
+      "blank_cells": 2156658
+    },
+    "stg_shop": {
+      "rows": 832881,
+      "blank_cells": 2103758,
+      "diagnostics": {
+        "coordinate_pairs_in_range": 719817,
+        "coordinate_pairs_both_blank": 113064
+      }
+    }
+  },
+  "relationship": {
+    "matched_rows": 832881,
+    "excluded_blank_target_rows": 20850
+  },
+  "provenance": {
+    "dataset": "Comprehensive Retail Network Dataset of Bangladesh",
+    "contributors": [
+      "Md Mahmudul Hasan Shahin",
+      "Jannatul Ferdous Swarna",
+      "Dewan Farid"
+    ],
+    "version": 1,
+    "dataset_doi": "10.17632/mgzvngzng2.1",
+    "paper_doi": "10.1016/j.dib.2025.112326",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "reported_collection": "February 2022-October 2024",
+    "modifications": "Independent validation and aggregate projection; original records excluded."
+  }
+}
