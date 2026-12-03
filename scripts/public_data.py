@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACT_SHA256 = '3a27c78aaedb8e9eb9cc8e70834eb52e2b3da9cfe3df19b6cb5825d7c2aedb1b'
-APPROVAL_SHA256 = 'aa5c2f512c81a14988abce7471f396945f618d1706a30a8cbc3169abcbcc3f72'
+APPROVAL_SHA256 = '97ca3f765271e7ca5cb67960e8ae89b38dbe2cd218a7d55cf866ec04d37b97d8'
 SPECS = {'source_record_count': ('Logical source records (across tables)',
                          'records',
                          'all staging tables',
@@ -200,8 +200,8 @@ PROVENANCE = {'dataset': 'Comprehensive Retail Network Dataset of Bangladesh',
  'modifications': 'Independent validation and aggregate projection; original records excluded.'}
 APPROVAL = {'schema_version': 1,
  'artifact_sha256': '3a27c78aaedb8e9eb9cc8e70834eb52e2b3da9cfe3df19b6cb5825d7c2aedb1b',
- 'approved_scope': 'aggregate_candidate_construction_and_local_testing',
- 'publication_authorized': False}
+ 'approved_scope': 'aggregate_public_release_contents_approved',
+ 'publication_authorized': True}
 FIELDS = tuple(f'prod_{i}' for i in range(1, 18)) + ('Total',)
 METRIC_KEYS = {'metric_id','display_label','numerator','denominator','value','unit','calculation','source','scope','limitation'}
 
@@ -299,7 +299,7 @@ def _load(root):
         root=Path(root)
         approval=read_fixed(root/'data/candidate_approval.json',APPROVAL_SHA256)
         keys(approval,APPROVAL)
-        require(type(approval['schema_version']) is int and approval['publication_authorized'] is False and approval==APPROVAL)
+        require(type(approval['schema_version']) is int and approval['publication_authorized'] is True and approval==APPROVAL)
         obj=read_fixed(root/'data/aggregates.json',ARTIFACT_SHA256)
         return ValidatedCandidate(validate_payload(obj))
     except Exception:

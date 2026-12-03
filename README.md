@@ -5,7 +5,7 @@
 
 Designed & developed by **Soumen Purkayastha**.
 
-**Release status:** locally tested aggregate-only candidate. Not published; no verified live URL. The private analytical workspace is a separate project and is not included in this candidate.
+**Release status:** owner-approved aggregate-only release contents. Repository visibility and cloud deployment are separate decisions; this record does not establish a live website. The private analytical workspace is a separate project and is not included here.
 
 ## What BD Insight does
 
@@ -119,4 +119,4 @@ BD Insight is independent and does not claim author or institutional endorsement
 
 The aggregate edition deliberately excludes row-level exploration, raw exports and arbitrary data uploads. Updating the snapshot requires renewed source, validation and disclosure review; do not bypass the validator. Some visual refinements rely on Streamlit frontend structure and should be retested after upgrades. Page transitions may be abrupt. The local privacy settings are not a guarantee of cloud privacy; hosting configuration, telemetry, dependency licences and actual Linux runtime compatibility require separate release review.
 
-See [release scope](docs/RELEASE_SCOPE.md). Publication, repository creation, push and deployment remain subject to explicit owner approval. No live URL or search-ranking claim is made. Actual screenshots may be added only after their disclosure review and approval.
+See [release scope](docs/RELEASE_SCOPE.md). The owner approved the aggregate-only release contents and the final release commit and push to the existing private repository. Public repository visibility and website deployment require separate decisions. The aggregate JSON remains the immutable extraction-time artifact, not a live deployment-status record. No live URL or search-ranking claim is made. Actual screenshots may be added only after their disclosure review and approval.
